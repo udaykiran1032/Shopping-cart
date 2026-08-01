@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Shopping Cart with Quantity Control</title>
+<title>Simple Shopping Cart</title>
 <style>
   body {
     font-family: Arial, sans-serif;
@@ -62,36 +62,10 @@
     padding: 10px;
     text-align: center;
   }
-  .quantity-btn {
-    background-color: #17a2b8;
-    margin: 0 5px;
-    padding: 4px 8px;
-  }
-  .quantity-btn:hover {
-    background-color: #138496;
-  }
   #total {
     text-align: right;
     font-weight: bold;
     margin-top: 10px;
-  }
-  .cart-actions {
-    margin-top: 20px;
-    display: flex;
-    justify-content: flex-end;
-    gap: 10px;
-  }
-  .checkout-btn {
-    background-color: #28a745;
-  }
-  .checkout-btn:hover {
-    background-color: #1e7e34;
-  }
-  .clear-btn {
-    background-color: #dc3545;
-  }
-  .clear-btn:hover {
-    background-color: #b02a37;
   }
 </style>
 </head>
@@ -101,19 +75,19 @@
 
 <div class="products">
   <div class="product">
-    <img src="https://via.placeholder.com/100" alt="Apple" />
+    <img src="https://via.placeholder.com/100" alt="Product 1" />
     <h3>Apple</h3>
     <p>₹50</p>
     <button onclick="addToCart('Apple', 50)">Add to Cart</button>
   </div>
   <div class="product">
-    <img src="https://via.placeholder.com/100" alt="Banana" />
+    <img src="https://via.placeholder.com/100" alt="Product 2" />
     <h3>Banana</h3>
     <p>₹30</p>
     <button onclick="addToCart('Banana', 30)">Add to Cart</button>
   </div>
   <div class="product">
-    <img src="https://via.placeholder.com/100" alt="Orange" />
+    <img src="https://via.placeholder.com/100" alt="Product 3" />
     <h3>Orange</h3>
     <p>₹40</p>
     <button onclick="addToCart('Orange', 40)">Add to Cart</button>
@@ -135,11 +109,6 @@
     <tbody></tbody>
   </table>
   <p id="total">Total: ₹0</p>
-
-  <div class="cart-actions">
-    <button class="clear-btn" onclick="clearCart()">🗑️ Clear Cart</button>
-    <button class="checkout-btn" onclick="checkout()">✅ Checkout</button>
-  </div>
 </div>
 
 <script>
@@ -155,47 +124,8 @@
     renderCart();
   }
 
-  function increaseQuantity(name) {
-    const item = cart.find(i => i.name === name);
-    if (item) item.quantity++;
-    renderCart();
-  }
-
-  function decreaseQuantity(name) {
-    const item = cart.find(i => i.name === name);
-    if (item) {
-      item.quantity--;
-      if (item.quantity <= 0) {
-        cart = cart.filter(i => i.name !== name);
-      }
-    }
-    renderCart();
-  }
-
   function removeItem(name) {
     cart = cart.filter(item => item.name !== name);
-    renderCart();
-  }
-
-  function clearCart() {
-    if (cart.length === 0) {
-      alert("Your cart is already empty!");
-      return;
-    }
-    if (confirm("Are you sure you want to clear the cart?")) {
-      cart = [];
-      renderCart();
-    }
-  }
-
-  function checkout() {
-    if (cart.length === 0) {
-      alert("Your cart is empty. Please add some items before checkout!");
-      return;
-    }
-    let total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
-    alert(`✅ Thank you for your purchase!\nYour total is ₹${total}.`);
-    cart = [];
     renderCart();
   }
 
@@ -205,17 +135,13 @@
     let total = 0;
 
     cart.forEach(item => {
+      const row = document.createElement("tr");
       const itemTotal = item.price * item.quantity;
       total += itemTotal;
-      const row = document.createElement("tr");
       row.innerHTML = `
         <td>${item.name}</td>
         <td>${item.price}</td>
-        <td>
-          <button class="quantity-btn" onclick="decreaseQuantity('${item.name}')">-</button>
-          ${item.quantity}
-          <button class="quantity-btn" onclick="increaseQuantity('${item.name}')">+</button>
-        </td>
+        <td>${item.quantity}</td>
         <td>${itemTotal}</td>
         <td><button onclick="removeItem('${item.name}')">Remove</button></td>
       `;
